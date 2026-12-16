@@ -347,7 +347,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <script>
 (function(){
-var APP_V='4.4.0';
+var APP_V='4.4.1';
 var CLOUD='M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 15z';
 var IC={
 bed:'<path d="M2 19V6M2 14h20v5M22 14v-1.5A3.5 3.5 0 0 0 18.5 9H11v5"/><circle cx="6.5" cy="11" r="2"/>',
@@ -1383,8 +1383,9 @@ function delFoto(kid){
 
 /* ---------- shared database (Vercel API + Upstash) ---------- */
 var SY={code:'',rev:0,last:{},q:{},fail:0},syBusy=false,syNext=0,syPoll=0;
-function loadSY(){try{var c=JSON.parse(localStorage.getItem(LSS));if(c&&typeof c.code==='string'&&c.code){SY={code:c.code,rev:+c.rev||0,last:c.last||{},q:c.q||{},fail:0}}}catch(e){}}
-function saveSY(){try{localStorage.setItem(LSS,JSON.stringify({code:SY.code,rev:SY.rev,last:SY.last,q:SY.q}))}catch(e){}}
+/* after an app update, fetch everything once: an older version may have skipped fields it did not know (e.g. photos) */
+function loadSY(){try{var c=JSON.parse(localStorage.getItem(LSS));if(c&&typeof c.code==='string'&&c.code){SY={code:c.code,rev:c.av===APP_V?(+c.rev||0):0,last:c.last||{},q:c.q||{},fail:0}}}catch(e){}}
+function saveSY(){try{localStorage.setItem(LSS,JSON.stringify({code:SY.code,rev:SY.rev,last:SY.last,q:SY.q,av:APP_V}))}catch(e){}}
 function fieldsOf(){
   var f={},id,k,i,lim=key(addD(new Date(),-60));
   for(id in S.events)if(own(S.events,id)&&/^[A-Za-z0-9_-]{1,40}$/.test(id))f['e:'+id]=JSON.stringify(S.events[id]);
