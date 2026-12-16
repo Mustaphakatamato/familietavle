@@ -10,6 +10,7 @@ Familietavle til en iPad på køkkenbordet. Siden er én statisk fil (`index.htm
 - Ferier og helligdage: på fridage bruges fri-morgenrutinen, der er ingen afgang, og de faste aktiviteter holder pause. Man kan aflyse en aktivitet én enkelt gang.
 - Hvem henter: en ugeplan og ændringer for én dag. På aftaler kan man vælge, hvem der kører.
 - Vejr og tøjråd (Open-Meteo), natlys fra kl. 20 og soveskærm fra kl. 22 til 5.30.
+- Billeder af børnene ved deres navne (Forældre → Billeder af drengene). Billederne ligger kun på enheden og i den fælles database, aldrig i koden, fordi repoet er offentligt.
 - Forældremenu: hold tandhjulet nede i et sekund.
 - Tavlen opdaterer automatisk til en ny version, når ingen har rørt den i 5 minutter. Det sker ikke mellem kl. 6 og 9.
 

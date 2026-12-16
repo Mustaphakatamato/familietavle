@@ -7,7 +7,7 @@
 
 const crypto = require('crypto');
 
-const FIELD = /^[edc]:[A-Za-z0-9:_.-]{1,80}$/;
+const FIELD = /^[edcp]:[A-Za-z0-9:_.-]{1,80}$/;
 const MAX_OPS = 300;
 const MAX_VAL = 20000;
 
