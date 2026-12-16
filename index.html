@@ -310,7 +310,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <script>
 (function(){
-var APP_V='4.1.0';
+var APP_V='4.1.1';
 var CLOUD='M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 15z';
 var IC={
 bed:'<path d="M2 19V6M2 14h20v5M22 14v-1.5A3.5 3.5 0 0 0 18.5 9H11v5"/><circle cx="6.5" cy="11" r="2"/>',
@@ -1244,7 +1244,7 @@ function syncConnect(){
   var prev=SY;SY={code:code,rev:-1,last:{},q:{},fail:0};
   api('GET',null,function(st,j){
     if(st===401){SY=prev;err.textContent='Forkert familiekode.';return}
-    if(st===503){SY=prev;err.textContent='Databasen er ikke sat op i Vercel endnu.';return}
+    if(st===503){SY=prev;var ms=j&&j.missing?j.missing:[];err.textContent=ms.indexOf('database')>-1&&ms.indexOf('familiekode')>-1?'Vercel mangler både databasen og FAMILIE_KODE. Husk Redeploy bagefter.':ms.indexOf('database')>-1?'Vercel kan ikke finde Upstash-databasen. Tjek at den er forbundet, og lav Redeploy.':ms.indexOf('familiekode')>-1?'Vercel mangler FAMILIE_KODE (mindst 6 tegn). Husk Redeploy bagefter.':'Databasen er ikke sat op i Vercel endnu.';return}
     if(st!==200||!j||typeof j.rev!=='number'){SY=prev;err.textContent='Kunne ikke forbinde. Prøv igen.';return}
     var keys=0;for(var f in (j.data||{}))if(own(j.data,f)&&f!=='_rev')keys++;
     SY.rev=j.rev;

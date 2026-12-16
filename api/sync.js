@@ -28,16 +28,41 @@ function toObject(flat) {
   return out;
 }
 
+// Finder Upstash-nøglerne uanset hvilket præfiks Vercel har givet dem
+// (KV_REST_API_URL, UPSTASH_REDIS_REST_URL, STORAGE_KV_REST_API_URL osv.)
+function findEnv(kind) {
+  const env = process.env;
+  const direct = kind === 'url'
+    ? ['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']
+    : ['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN'];
+  for (const k of direct) if (env[k]) return env[k];
+  const re = kind === 'url' ? /(REST_API_URL|REDIS_REST_URL)$/ : /(REST_API_TOKEN|REDIS_REST_TOKEN)$/;
+  for (const k of Object.keys(env)) {
+    if (re.test(k) && !/READ_ONLY/.test(k) && env[k]) return env[k];
+  }
+  return '';
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
-  const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, '');
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
-  const code = process.env.FAMILIE_KODE || '';
+  const url = findEnv('url').replace(/\/+$/, '');
+  const token = findEnv('token');
+  const code = (process.env.FAMILIE_KODE || '').trim();
+  const q = req.query || {};
+
+  // Opsætnings-tjek uden hemmeligheder: /api/sync?check=1
+  if (req.method === 'GET' && q.check) {
+    return res.end(JSON.stringify({ database: !!(url && token), familiekode: code.length >= 6 }));
+  }
+
   if (!url || !token || code.length < 6) {
+    const missing = [];
+    if (!url || !token) missing.push('database');
+    if (code.length < 6) missing.push('familiekode');
     res.statusCode = 503;
-    return res.end(JSON.stringify({ error: 'not_configured' }));
+    return res.end(JSON.stringify({ error: 'not_configured', missing }));
   }
 
   const given = req.headers['x-fam'] || '';
@@ -61,7 +86,6 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const q = req.query || {};
       const known = parseInt(q.rev, 10);
       const [revRaw] = await pipeline([['HGET', key, '_rev']]);
       const rev = parseInt(revRaw || '0', 10);
