@@ -4,6 +4,7 @@ Familietavle til en iPad på køkkenbordet. Siden er én statisk fil (`index.htm
 
 ## Det kan tavlen
 - Morgen- og aftenrutine for hvert barn med billeder og nummererede opgaver. Den næste opgave er markeret med guld. Et flueben fjernes ved at holde fingeren på feltet.
+- Opgaver pr. ugedag (Forældre → Opgaver): slå opgaver til og fra for hver dreng på hver dag, og læg nye opgaver på listen. Højst 8 pr. rutine. I ferier og på helligdage bruges standardopgaverne.
 - Huskefelter: aftenen før en aktivitet kommer der et felt med det, der skal pakkes. Om morgenen står det der igen som påmindelse.
 - Stjernekrukke: der kommer en stjerne for hver rutine, der bliver klaret. Krukken kan være fælles eller én til hvert barn, og den nulstilles ikke om mandagen. Godnathistorien låses op som belønning.
 - Afgangsring på skoledage og en ring for næste aktivitet om eftermiddagen. Efter kl. 17 viser kortet "I aften" og "I morgen".
