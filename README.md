@@ -1,15 +1,25 @@
 # Familietavle
 
-Familietavle til en iPad på væggen.
+Familietavle til en iPad på køkkenbordet. Siden er én statisk fil (`index.html`) og kører i Safari på iOS 12. Det ene API til den fælles database (`api/sync.js`) kører på Vercel.
 
-- Morgen- og aftenrutine for hvert barn med store billedfelter, en fremskridtsring og en stjerne for hver rutine, de klarer
-- Opvaskeskema, der skifter automatisk og kan byttes, med mulighed for at fortryde
-- Overblik over i dag og de næste 7 dage, plus kommende aftaler
-- Aftaler kan gentages hver uge på flere dage, og de kan rettes og slettes
-- Vejr med tøjråd (Open-Meteo) og efter kl. 17 vejret for i morgen
-- Pak-felter i morgenrutinen på dage med aktiviteter
-- Stjernemål pr. barn og nedtælling i nætter til markerede aftaler
-- Nedtælling til afgang om morgenen
-- Natlys fra kl. 20 til 6
+## Det kan tavlen
+- Morgen- og aftenrutine for hvert barn med billeder og nummererede opgaver. Den næste opgave er markeret med guld. Et flueben fjernes ved at holde fingeren på feltet.
+- Huskefelter: aftenen før en aktivitet kommer der et felt med det, der skal pakkes. Om morgenen står det der igen som påmindelse.
+- Stjernekrukke: der kommer en stjerne for hver rutine, der bliver klaret. Krukken kan være fælles eller én til hvert barn, og den nulstilles ikke om mandagen. Godnathistorien låses op som belønning.
+- Afgangsring på skoledage og en ring for næste aktivitet om eftermiddagen. Efter kl. 17 viser kortet "I aften" og "I morgen".
+- Ferier og helligdage: på fridage bruges fri-morgenrutinen, der er ingen afgang, og de faste aktiviteter holder pause. Man kan aflyse en aktivitet én enkelt gang.
+- Hvem henter: en ugeplan og ændringer for én dag. På aftaler kan man vælge, hvem der kører.
+- Vejr og tøjråd (Open-Meteo), natlys fra kl. 20 og soveskærm fra kl. 22 til 5.30.
+- Forældremenu: hold tandhjulet nede i et sekund.
+- Tavlen opdaterer automatisk til en ny version, når ingen har rørt den i 5 minutter. Det sker ikke mellem kl. 6 og 9.
 
-Én statisk side (`index.html`) uden build-trin, så Vercel kan udgive den direkte. Virker i Safari på iOS 12. Alt gemmes lokalt på den enhed, der viser tavlen.
+## Fælles database (valgfri)
+1. I Vercel-projektet: **Storage → Upstash for Redis → Connect to project**. Det giver `KV_REST_API_URL` og `KV_REST_API_TOKEN`.
+2. **Settings → Environment Variables**: tilføj `FAMILIE_KODE` med en kode på mindst 6 tegn.
+3. Lav en ny deploy (Deployments → Redeploy), så variablerne kommer med.
+4. På iPad'en: Forældre → Deling mellem enheder → skriv koden. Den første enhed sender sine data op. Telefonerne henter dem bagefter.
+
+Uden disse trin kører tavlen helt lokalt på iPad'en.
+
+## Ny version
+Ret `APP_V` i `index.html`, og ret `version.json` til samme værdi, så iPad'en henter den nye version.
