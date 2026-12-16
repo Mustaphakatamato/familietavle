@@ -247,6 +247,7 @@ function load(){
     if(c.events&&typeof c.events==='object')S.events=c.events;
     if(c.days&&typeof c.days==='object')S.days=c.days;
     S.offset=c.offset===1?1:0;
+    if(typeof c.seed==='string')S.seed=c.seed;
   }
 }
 function persist(){
@@ -477,13 +478,7 @@ function covered(who,title,d){
   }
   return false;
 }
-function importHash(){
-  var h=location.hash||'';
-  if(h.indexOf('#import=')!==0)return;
-  var list=null;
-  try{list=JSON.parse(decodeURIComponent(h.slice(8)))}catch(e){}
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
-  if(!list||!list.length){toast('Linket kunne ikke læses');return}
+function addWeekly(list){
   var n=0,today=key(new Date());
   for(var i=0;i<list.length&&i<30;i++){
     var it=list[i];if(!it||typeof it!=='object')continue;
@@ -494,8 +489,25 @@ function importHash(){
     S.events[newId()]={title:title,date:today,time:validTime(it.h),who:who,weekly:true,days:rest,icon:own(ACT,it.i)?it.i:'',created:Date.now()};
     n+=rest.length;
   }
-  persist();
-  toast(n?n+(n===1?' fast aktivitet er lagt ind':' faste aktiviteter er lagt ind'):'Aktiviteterne lå der allerede');
+  return n;
+}
+function addedMsg(n){return n+(n===1?' fast aktivitet er lagt ind':' faste aktiviteter er lagt ind')}
+function importHash(){
+  var h=location.hash||'';
+  if(h.indexOf('#import=')!==0)return;
+  var list=null;
+  try{list=JSON.parse(decodeURIComponent(h.slice(8)))}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+  if(!list||!list.length){toast('Linket kunne ikke læses');return}
+  var n=addWeekly(list);persist();
+  toast(n?addedMsg(n):'Aktiviteterne lå der allerede');
+}
+/* faste aktiviteter: lægges ind én gang; slettes de senere, kommer de ikke igen */
+var FASTE=[{t:'Fodbold',w:'yusuf',d:[2,4],i:'ball'},{t:'Svømning',w:'yusuf',d:[3],i:'swim'},{t:'Svømning',w:'elias',d:[4],i:'swim'}];
+function seedOnce(){
+  if(S.seed==='akt1')return;
+  var n=addWeekly(FASTE);S.seed='akt1';persist();
+  if(n)toast(addedMsg(n));
 }
 
 /* ---------- clock ---------- */
@@ -530,7 +542,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&isOpen())closeDlg()});
 window.addEventListener('hashchange',function(){importHash();renderAll()});
 
-load();importHash();tick();renderAll();
+load();seedOnce();importHash();tick();renderAll();
 setInterval(tick,10000);
 })();
 </script>
