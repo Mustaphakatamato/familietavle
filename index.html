@@ -26,6 +26,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .c3{stroke-width:3.2}.mf{fill:currentColor;stroke:none}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
 @keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes bump{0%{transform:scale(1)}25%{transform:scale(1.07)}100%{transform:scale(1)}}
+.jar.bump,.kstrip.bump{animation:bump .9s ease-out}
+.jar.bump .ic,.kstrip.bump .ic{animation:pop .6s ease-out}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:900px) and (min-height:560px){body{height:100vh;height:var(--app-h,100vh);display:flex;flex-direction:column;overflow:hidden}}
@@ -110,7 +113,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .ok .ic{width:15px;height:15px;opacity:0}
 .tile.next{box-shadow:inset 0 0 0 4px var(--gold);background:rgba(255,255,255,.2)}
 .tile.bonus{border:2px dashed rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
-.tile.lock{opacity:.5}
+.tile.lock{background:transparent;border:2px dashed rgba(255,255,255,.65);color:#fff;padding:12px 6px 10px}
+.tile.lock .ti{background:rgba(255,255,255,.16)}
+.many .tile.lock{padding:6px 4px}
 .tile.rw{background:var(--gold);color:#3a2900}
 .tile.rw .ti{background:rgba(255,255,255,.55)}
 .tile.rw .ok{border-color:rgba(58,41,0,.45)}
@@ -175,6 +180,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .dep .gi .ic{width:30px;height:30px;margin-right:6px;stroke-width:2.4}
 .dep.now .dring{animation:pulse 1.2s ease-in-out infinite}
 .dep.now .dring b{color:#fff}
+.dep.bed{margin:2px 0 0}
+.dep.bed .dring{width:64px;height:64px;margin-right:14px}
+.dep.bed .dring svg{width:64px;height:64px}
+.dep.bed .dring b{font-size:22px}
+.dep.bed .dring b .ic{width:26px;height:26px;color:var(--gold2)}
+.dep.bed strong{font-size:24px}
 .line,.pick{display:flex;align-items:center;width:100%;text-align:left;font-size:16px;font-weight:700;margin-top:8px;min-height:30px}
 .line .ic{width:20px;height:20px;margin-right:8px;color:var(--mute)}
 .line.fri b{color:var(--gold2)}
@@ -190,6 +201,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .et b{display:block;font-size:17px;font-weight:800;line-height:1.2}
 .et small{display:block;font-size:14px;font-weight:700;color:var(--mute);line-height:1.3}
 .evr .chev{flex:none;color:var(--mute);width:18px;height:18px}
+.evr.done{opacity:.55}
+.evr.done .ei .ic{stroke-width:3}
+.evr.done>span{min-height:38px;padding:2px 0}
+.evr.done .ei{width:30px;height:30px}
+.evr.done .ei .ic{width:17px;height:17px}
+.line.wxl{flex-wrap:wrap}
+.line.wxl .wv{margin:0 6px 0 4px;color:var(--mute)}
+.line.wxl i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--bg);align-items:center;justify-content:center;margin-right:4px}
+.line.wxl i .ic{width:18px;height:18px;margin:0;color:var(--ink)}
+.line.wxl em{font-style:normal;font-size:14px;color:var(--mute);margin-left:4px}
 .more{display:block;width:100%;text-align:left;padding:8px 0 2px 50px;font-weight:800;font-size:15px;color:var(--mute)}
 .none{margin:10px 0 2px;color:var(--mute);font-weight:700;font-size:15px}
 .week{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -358,7 +379,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <script>
 (function(){
-var APP_V='5.0.0';
+var APP_V='5.1.0';
 var CLOUD='M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 15z';
 var IC={
 bed:'<path d="M2 19V6M2 14h20v5M22 14v-1.5A3.5 3.5 0 0 0 18.5 9H11v5"/><circle cx="6.5" cy="11" r="2"/>',
@@ -479,7 +500,7 @@ function dayInfo(d){
 }
 
 /* ---------- state ---------- */
-function fresh(){return {v:4,events:{},days:{},dish:null,jar:{mode:'faelles'},dep:{on:true,t:'07:45',d:[1,2,3,4,5]},ferie:[],pick:{w:{},o:{}},rout:{},eve:'14:00',seed:{},foto:{},xtra:[],wk:{}}}
+function fresh(){return {v:4,events:{},days:{},dish:null,jar:{mode:'faelles'},dep:{on:true,t:'07:45',d:[1,2,3,4,5]},ferie:[],pick:{w:{},o:{}},rout:{},eve:'14:00',seed:{},foto:{},xtra:[],wk:{},bed:{on:true,t:'19:30',f:'20:00'}}}
 var S=fresh();
 function okTiles(l){if(!l||!l.length||l.length>8)return null;var o=[];for(var i=0;i<l.length;i++){var t=l[i];if(!t||typeof t.k!=='string'||!/^[A-Za-z0-9_]{1,30}$/.test(t.k)||typeof t.t!=='string')continue;o.push({k:t.k,t:t.t.slice(0,30),i:IC[t.i]?t.i:'star',r:t.r===true,sk:t.sk===true})}return o.length?o:null}
 function okGoal(g){return g&&typeof g==='object'&&+g.n>=1&&+g.n<=100&&typeof g.r==='string'&&g.r?{n:Math.floor(+g.n),r:g.r.slice(0,40),s:validDate(g.s)?g.s:key(new Date()),adj:typeof g.adj==='number'&&isFinite(g.adj)?Math.max(-999,Math.min(999,Math.round(g.adj))):0}:null}
@@ -495,6 +516,7 @@ function fromRaw(c){
   if(c.pick&&typeof c.pick==='object'){var w=c.pick.w||{},o=c.pick.o||{},d;for(d=1;d<=5;d++){var pw=okPick(w[d]);if(pw)s.pick.w[d]=pw}for(d in o)if(own(o,d)&&validDate(d)){var po=okPick(o[d]);if(po)s.pick.o[d]=po}}
   if(c.rout&&typeof c.rout==='object'){for(var q=0;q<2;q++){var kr=c.rout[KIDS[q].id];if(kr&&typeof kr==='object'){var x={};for(var r=0;r<3;r++){var tl=okTiles(kr[ROUT_TYPES[r][0]]);if(tl)x[ROUT_TYPES[r][0]]=tl}s.rout[KIDS[q].id]=x}}}
   if(validTime(c.eve))s.eve=c.eve;
+  if(c.bed&&typeof c.bed==='object')s.bed={on:c.bed.on!==false,t:validTime(c.bed.t)||'19:30',f:validTime(c.bed.f)||validTime(c.bed.t)||'20:00'};
   if(c.xtra&&c.xtra.length){for(var xi=0;xi<c.xtra.length&&s.xtra.length<30;xi++){var xt=c.xtra[xi];if(xt&&okKey(xt.k)&&typeof xt.t==='string'&&xt.t&&(xt.v==='morgen'||xt.v==='aften'))s.xtra.push({k:xt.k,t:xt.t.slice(0,30),i:IC[xt.i]?xt.i:'star',v:xt.v})}}
   if(c.wk&&typeof c.wk==='object'){for(var wq=0;wq<2;wq++){var wkk=c.wk[KIDS[wq].id],wo={},wany=false;if(!wkk||typeof wkk!=='object')continue;
     for(var wv=0;wv<2;wv++){var vn=wv?'aften':'morgen',vm=wkk[vn];if(!vm||typeof vm!=='object')continue;
@@ -652,7 +674,7 @@ function fetchWx(){
   wxTry=Date.now();
   try{
     var x=new XMLHttpRequest();x.open('GET',WX_URL,true);x.timeout=15000;
-    x.onload=function(){if(x.status!==200){wxFail++;return}try{var d=JSON.parse(x.responseText);if(d&&d.current&&d.daily&&d.daily.time){WX={t:Date.now(),d:d};wxFail=0;try{localStorage.setItem(LSW,JSON.stringify(WX))}catch(e){}renderWx();renderWeek()}}catch(e){wxFail++}};
+    x.onload=function(){if(x.status!==200){wxFail++;return}try{var d=JSON.parse(x.responseText);if(d&&d.current&&d.daily&&d.daily.time){WX={t:Date.now(),d:d};wxFail=0;try{localStorage.setItem(LSW,JSON.stringify(WX))}catch(e){}renderWx();renderToday();renderWeek()}}catch(e){wxFail++}};
     x.onerror=x.ontimeout=function(){wxFail++};
     x.send();
   }catch(e){wxFail++}
@@ -673,20 +695,24 @@ function clothes(mn,mx,pp,c){
   else out.push({i:'shirt',t:'T-shirt'});
   return out;
 }
+function wxDay(k){var d=WX&&WX.d,dl=d&&d.daily;if(!dl||!dl.time)return null;for(var j=0;j<dl.time.length;j++)if(dl.time[j]===k)return {c:+dl.weather_code[j],mn:Math.round(+dl.temperature_2m_min[j]),mx:Math.round(+dl.temperature_2m_max[j]),pp:+dl.precipitation_probability_max[j]||0};return null}
 function renderWx(){
   if(!WX){put('wx','');return}
   var age=Date.now()-WX.t;if(age>12*3600e3){put('wx','');return}
-  var d=WX.d,dl=d&&d.daily,n=new Date();if(!dl||!dl.time||!d.current){put('wx','');return}
-  var tom=n.getHours()>=17,want=key(tom?addD(n,1):n),i=-1;
-  for(var j=0;j<dl.time.length;j++)if(dl.time[j]===want){i=j;break}
-  if(i<0){put('wx','');return}
-  var cur=d.current,useCur=age<3*3600e3&&!tom,dc=+dl.weather_code[i],mn=Math.round(+dl.temperature_2m_min[i]),mx=Math.round(+dl.temperature_2m_max[i]),pp=+dl.precipitation_probability_max[i]||0;
-  var code=useCur?+cur.weather_code:dc,ico=wxIcon(code,useCur?cur.is_day!==0:true),col=ico==='sun'?'color:var(--gold)':'';
-  var big=useCur?Math.round(+cur.temperature_2m)+'°':mn+'–'+mx+'°';
-  var w=clothes(mn,mx,pp,dc),wi='',wt=[];
-  for(var q=0;q<w.length&&q<3;q++){wi+='<i>'+svg(w[q].i)+'</i>';wt.push(q?w[q].t.toLowerCase():w[q].t)}
+  var d=WX.d,n=new Date(),ev=n.getHours()>=17,td=wxDay(key(n));if(!td||!d.current){put('wx','');return}
+  var cur=d.current,useCur=age<3*3600e3,code=useCur?+cur.weather_code:td.c,ico=wxIcon(code,useCur?cur.is_day!==0:true),col=ico==='sun'?'color:var(--gold)':'';
+  var big=useCur?Math.round(+cur.temperature_2m)+'°':td.mn+'–'+td.mx+'°',sm=useCur?(ev?'Lige nu · '+wxText(code):td.mn+'–'+td.mx+'° · '+wxText(td.c)):wxText(td.c),wear='';
+  if(!ev){var w=clothes(td.mn,td.mx,td.pp,td.c),wi='',wt=[];for(var q=0;q<w.length&&q<3;q++){wi+='<i>'+svg(w[q].i)+'</i>';wt.push(q?w[q].t.toLowerCase():w[q].t)}wear='<span class="wear" title="Det skal du have på">'+wi+'<small>'+esc(wt.join(', '))+'</small></span>'}
   $('wx').className='wx'+(age>3*3600e3?' old':'');
-  put('wx','<span class="wxi">'+svg(ico,'',col)+'</span><span class="wxt"><b>'+big+'</b><small>'+(useCur?mn+'–'+mx+'° · '+wxText(dc):(tom?'I morgen · ':'')+wxText(dc))+'</small></span><span class="wear" title="Det skal du have på">'+wi+'<small>'+esc(wt.join(', '))+'</small></span>');
+  put('wx','<span class="wxi">'+svg(ico,'',col)+'</span><span class="wxt"><b>'+big+'</b><small>'+sm+'</small></span>'+wear);
+}
+/* tomorrow's weather and what to wear, shown in the evening under "I morgen" */
+function tomWx(t){
+  if(!WX||Date.now()-WX.t>12*3600e3)return '';
+  var w=wxDay(key(t));if(!w)return '';
+  var cl=clothes(w.mn,w.mx,w.pp,w.c),ic='',tx=[];for(var q=0;q<cl.length&&q<3;q++){ic+='<i>'+svg(cl[q].i)+'</i>';tx.push(q?cl[q].t.toLowerCase():cl[q].t)}
+  var wi=wxIcon(w.c,true);
+  return '<div class="line wxl">'+svg(wi,'',wi==='sun'?'color:var(--gold)':'')+'<b>'+w.mn+'–'+w.mx+'°</b><span class="wv">'+esc(wxText(w.c))+'</span>'+ic+'<em>'+esc(tx.join(', '))+'</em></div>';
 }
 
 /* ---------- view ---------- */
@@ -732,7 +758,7 @@ function kidHTML(k,v,pk){
   var sub=pk?rname+' · kun kig':all?'Alt klaret!':rname;
   var ph=foto(k.id),inner=ph?'<span class="av av-'+k.id+'"></span>'+(all?'<span class="rs">'+svg('star')+'</span>':rq.length?'<span class="rc">'+n+'/'+rq.length+'</span>':''):'<b>'+(all?svg('star'):n+'/'+rq.length)+'</b>';
   var h='<button class="kh" data-open="'+k.id+'"><span class="ring'+(ph?' ph':'')+'">'+ring+inner+'</span><span class="kn"><span class="nm">'+k.name+'</span><small>'+sub+'</small></span></button>';
-  if(S.jar.mode==='hver'){var g=jarGoal(k.id);if(g){var c=jarCount(k.id,g),pct=Math.min(100,Math.round(c*100/g.n));h+='<button class="kstrip" data-hold="jar" data-hint="ændre stjernemålet">'+svg('star')+'<span class="kt">'+Math.min(c,g.n)+'/'+g.n+' · '+(c>=g.n?'Nået! ':'')+esc(g.r)+'</span><span class="bar2"><i style="width:'+pct+'%"></i></span></button>'}}
+  if(S.jar.mode==='hver'){var g=jarGoal(k.id);if(g){var c=jarCount(k.id,g),pct=Math.min(100,Math.round(c*100/g.n));h+='<button class="kstrip'+(Date.now()<bumpUntil&&bumpKid===k.id?' bump':'')+'" data-hold="jar" data-hint="ændre stjernemålet">'+svg('star')+'<span class="kt">'+Math.min(c,g.n)+'/'+g.n+' · '+(c>=g.n?'Nået! ':'')+esc(g.r)+'</span><span class="bar2"><i style="width:'+pct+'%"></i></span></button>'}}
   var next=null,dep=v==='morgen'&&!pk?depState(new Date()):null;
   if(!all&&!pk){
     if(dep&&dep.m<=10)for(i=0;i<rq.length;i++)if(rq[i].i==='shoe'&&d[rq[i].k]!==true){next=rq[i];break}
@@ -749,10 +775,23 @@ function kidHTML(k,v,pk){
   }
   return {h:h+'</div>',all:all};
 }
+/* a finished routine always has its star, also when it became finished without a tap (tasks changed, other device) */
+function ensureStars(){
+  var ch=false,day=null,i,j,vs=['morgen','aften'];
+  for(i=0;i<KIDS.length;i++)for(j=0;j<2;j++){
+    var kid=KIDS[i].id,d=kidDay(curDay,kid),sk=starKey(vs[j]);if(d[sk]===true)continue;
+    var rq=req(tasks(kid,curDay,vs[j]));if(!rq.length||!allIn(d,rq))continue;
+    if(!day)day=clone(S.days[curDay])||{};if(!day[kid]||typeof day[kid]!=='object')day[kid]={};
+    day[kid][sk]=true;ch=true;
+  }
+  if(ch){S.days[curDay]=day;persist()}
+}
+var bumpUntil=0,bumpKid='';
 function renderKids(){
-  avStyle();
+  avStyle();ensureStars();
+  var bump=Date.now()<bumpUntil;
   var v=curView(),pk=peeking(),fam=S.jar.mode!=='hver'?jarGoal('faelles'):null,jar=$('jar');
-  if(fam){var j=jarHTML('faelles',fam);put('jar',j.h);jar.className='jar'+(j.full?' full':'');jar.style.display=''}else{jar.style.display='none';put('jar','')}
+  if(fam){var j=jarHTML('faelles',fam);put('jar',j.h);jar.className='jar'+(j.full?' full':'')+(bump?' bump':'');jar.style.display=''}else{jar.style.display='none';put('jar','')}
   $('kids').className='kids'+(fam?' hasjar':'')+(pk?' peek':'');
   for(var i=0;i<KIDS.length;i++){
     var k=KIDS[i],r=kidHTML(k,v,pk);
@@ -761,25 +800,30 @@ function renderKids(){
   }
 }
 function evRow(x,extra,dk){
-  var e=x.e,w=WHO[e.who],bits=[];
+  var e=x.e,w=WHO[e.who],bits=[];if(x.dn)extra='';
   if(e.time)bits.push(e.time);
   bits.push(w.n);
   if(e.drv)bits.push(personName(e.drv)+' kører');
   if(extra)bits.push(extra);
-  return '<button class="evr" data-day="'+(dk||e.date)+'"><span><span class="ei" style="background:'+w.c+';color:'+w.fg+'">'+svg(evIcon(e))+'</span><span class="et"><b>'+esc(e.title||'Aftale')+'</b><small>'+esc(bits.join(' · '))+'</small></span>'+svg('chev','chev')+'</span></button>';
+  return '<button class="evr'+(x.dn?' done':'')+'" data-day="'+(dk||e.date)+'"><span><span class="ei" style="background:'+w.c+';color:'+w.fg+'">'+svg(x.dn?'check':evIcon(e))+'</span><span class="et"><b>'+esc(e.title||'Aftale')+'</b><small>'+esc(bits.join(' · '))+'</small></span>'+svg('chev','chev')+'</span></button>';
 }
 function bringTxt(e){var p=isKid(e.who)?packFor(e):null;return p?'Husk '+p.s.charAt(0).toLowerCase()+p.s.slice(1):''}
 function pickRow(p,lbl,k){return '<button class="pick" data-hold="pick" data-arg="'+k+'" data-hint="ændre hvem der henter"><i style="background:'+personColor(p.p)+'"></i>Henter '+lbl+':<b>'+esc(personName(p.p))+'</b>'+(p.h?'kl. '+p.h:'')+'</button>'}
-function rowsHTML(list,dk,max){
+function rowsHTML(list,dk,max,noMore){
   var h='<div class="alist">',i;
   for(i=0;i<list.length&&i<max;i++)h+=evRow(list[i],bringTxt(list[i].e),dk);
   h+='</div>';
-  if(list.length>max)h+='<button class="more" data-day="'+dk+'">+'+(list.length-max)+' mere</button>';
+  if(list.length>max&&!noMore)h+='<button class="more" data-day="'+dk+'">+'+(list.length-max)+' mere</button>';
   return h;
 }
 function ringSVG(size,r,sw,frac,col,full){
   var C=(2*Math.PI*r).toFixed(2),c=size/2;
   return '<svg viewBox="0 0 '+size+' '+size+'" aria-hidden="true">'+(full?'<circle cx="'+c+'" cy="'+c+'" r="'+(r+sw/2)+'" fill="var(--red)"/>':'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="rgba(120,130,150,.22)" stroke-width="'+sw+'"/>'+(frac>0?'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-frac)).toFixed(1)+'" transform="rotate(-90 '+c+' '+c+')"/>':''))+'</svg>';
+}
+function bedState(n){
+  var b=S.bed;if(!b||!b.on||n.getHours()<15)return null;
+  var t=dayInfo(addD(n,1)).fri?b.f:b.t,m=tmin(t)-nowMin(n);
+  return m<=90&&m>=-20?{m:Math.max(0,m),t:t}:null;
 }
 function ringCol(m){return m<=3?'var(--red)':m<=10?'var(--gold2)':'var(--ink)'}
 function renderToday(){
@@ -798,15 +842,21 @@ function renderToday(){
       if(!info.fri&&S.dep.on&&S.dep.d.indexOf(n.getDay())>-1&&nowMin(n)<tmin(S.dep.t)-90)h+='<div class="line">'+svg('clock')+'Afgang kl.&nbsp;<b>'+S.dep.t+'</b></div>';
     }
     var pk=pickOn(n);if(pk)h+=pickRow(pk,'i dag',k);
-    var ev=eventsOn(n),now=nowMin(n),rest=[];
-    for(i=0;i<ev.length;i++){if(ev[i].e.time&&tmin(ev[i].e.time)+90<now)continue;rest.push(ev[i])}
+    var ev=eventsOn(n),now=nowMin(n),rest=[],dn=[];
+    for(i=0;i<ev.length;i++){if(ev[i].e.time&&now>=tmin(ev[i].e.time)+30)dn.push({id:ev[i].id,e:ev[i].e,dn:true});else rest.push(ev[i])}
+    rest=rest.concat(dn);
     if(rest.length)h+=rowsHTML(rest,k,3);else if(!pk&&!ds&&!na)h+='<p class="none">Ingen aftaler i dag</p>';
   }else{
-    var tn=[],ev2=eventsOn(n),now2=nowMin(n);
-    for(i=0;i<ev2.length;i++)if(ev2[i].e.time&&tmin(ev2[i].e.time)+60>=now2)tn.push(ev2[i]);
-    if(tn.length)h+='<div class="th"><h3>I aften</h3></div>'+rowsHTML(tn,k,2);
+    var bs=bedState(n);
+    if(bs){
+      h+='<div class="dep bed"><div class="dring">'+ringSVG(88,38,10,Math.max(0,Math.min(1,bs.m/90)),ringCol(bs.m),false)+'<b>'+(bs.m>0?bs.m:svg('moon'))+'</b></div><div>'+(bs.m>0?'<strong>'+bs.m+(bs.m===1?' minut':' minutter')+'</strong><small>til sengetid kl. '+bs.t+'</small>':'<strong>Sengetid!</strong><small>Godnat – sov godt</small>')+'</div></div>';
+    }
+    var tn=[],td=[],ev2=eventsOn(n),now2=nowMin(n);
+    for(i=0;i<ev2.length;i++){var e2=ev2[i].e;if(!e2.time)continue;var st2=tmin(e2.time);if(now2>=st2+30){if(st2>=15*60&&now2-st2<=120)td.push({id:ev2[i].id,e:e2,dn:true})}else tn.push(ev2[i])}
+    tn=tn.concat(td);
+    if(tn.length)h+='<div class="th'+(bs?' tm':'')+'"><h3>I aften</h3></div>'+rowsHTML(tn,k,2,true);
     var t=addD(n,1),ti=dayInfo(t),tk=key(t);
-    h+='<div class="th'+(tn.length?' tm':'')+'"><h3>I morgen · '+shortDay(t)+'</h3></div>';
+    h+='<div class="th'+(tn.length||bs?' tm':'')+'"><h3>I morgen · '+shortDay(t)+'</h3></div>'+tomWx(t);
     if(ti.fri)h+='<div class="line fri">'+svg('home')+'<b>Fri i morgen</b>'+(ti.name!=='Weekend'?'&nbsp;· '+esc(ti.name):'')+'</div>';
     else if(S.dep.on&&S.dep.d.indexOf(t.getDay())>-1)h+='<div class="line">'+svg('clock')+'Afgang kl.&nbsp;<b>'+S.dep.t+'</b></div>';
     var tp=pickOn(t);if(tp)h+=pickRow(tp,'i morgen',tk);
@@ -858,7 +908,7 @@ function tickTile(kid,t,el){
   var rq=req(list),sk=starKey(v),star=false;
   if(rq.length&&allIn(o,rq)&&o[sk]!==true){o[sk]=true;star=true}
   S.days[k]=day;persist();renderKids();
-  if(star){var c1=g0?jarCount(sc,g0):0;celebrate(kid,g0,c1,g0&&c0<g0.n&&c1>=g0.n)}
+  if(star){var c1=g0?jarCount(sc,g0):0;celebrate(kid,g0,c1,g0&&c0<g0.n&&c1>=g0.n);if(g0){bumpUntil=Date.now()+950;bumpKid=kid;renderKids();setTimeout(renderKids,1000)}}
 }
 function untick(kid,t){
   var k=curDay,day=clone(S.days[k]);
@@ -985,6 +1035,7 @@ function openParent(){
   var h=head('Forældre');
   function mi(act,ic,label,small){return '<button class="mi" data-act="'+act+'">'+svg(ic)+'<b>'+label+'</b><small>'+esc(small)+'</small>'+svg('chev')+'</button>'}
   h+=mi('m-dep','clock','Afgang om morgenen',dp.on?dp.t+' · '+daysTxt(dp.d):'Slået fra');
+  h+=mi('m-bed','bed','Sengetid',S.bed.on?S.bed.t+(S.bed.f!==S.bed.t?' · før fridage '+S.bed.f:''):'Slået fra');
   h+=mi('m-ferie','home','Ferie og fridage',nf?nf.t+' fra '+shortDay(parse(nf.f)):'Ingen planlagt');
   h+=mi('m-jar','star','Stjernekrukke',jg);
   h+=mi('m-pick','car','Hvem henter',pw.join(' '));
@@ -994,6 +1045,15 @@ function openParent(){
   h+=mi('m-eve','moon','Aftenrutine fra',S.eve);
   h+=mi('m-sync','cloud','Deling mellem enheder',SY.code?(SY.fail>1?'Offline':'Forbundet'):'Kun denne enhed');
   openDlg(h+'<p class="attr" style="text-align:left;margin-top:14px">Version '+APP_V+' · Vejrdata: Open-Meteo.com</p>');
+}
+function openBed(){
+  var b=S.bed,h=head('Sengetid','fb')+'<p class="lead">De sidste 90 minutter før sengetid tæller tavlen ned om aftenen, så drengene kan se, hvor god tid de har.</p><form id="fb" novalidate>'+segH('bon',[['1','Til'],['0','Fra']],b.on?'1':'0')+'<label class="lb" for="b-t">Sengetid</label><input id="b-t" type="time" value="'+b.t+'"><label class="lb" for="b-f">Før fridage (fredag, lørdag og i ferier)</label><input id="b-f" type="time" value="'+b.f+'">';
+  openDlg(h+'<p class="err" id="b-e"></p></form>',true);
+  onSubmit('fb',function(){
+    var on=picked('bon')==='1',t=validTime(($('b-t').value||'').slice(0,5)),f=validTime(($('b-f').value||'').slice(0,5));
+    if(on&&!t){$('b-e').textContent='Vælg en sengetid.';return}
+    S.bed={on:on,t:t||S.bed.t,f:f||t||S.bed.f};persist();closeDlg();renderAll();toast(on?'Sengetid kl. '+S.bed.t+' er gemt':'Nedtælling til sengetid er slået fra');
+  });
 }
 function openDep(){
   var dp=S.dep,h=head('Afgang om morgenen','fd')+'<p class="lead">På skoledage tæller tavlen ned de sidste 90 minutter, før I skal gå. På fridage og i ferier vises den ikke.</p><form id="fd" novalidate>'+segH('don',[['1','Til'],['0','Fra']],dp.on?'1':'0')+'<label class="lb" for="d-t">Vi går kl.</label><input id="d-t" type="time" value="'+dp.t+'"><label class="lb">Hvilke dage?</label>'+dayChips('dd',dp.d);
@@ -1168,6 +1228,7 @@ document.addEventListener('click',function(ev){
     else if(a==='del')delEvent(F.id);
     else if(a==='skip')skipOnce(F.id,F.occ);
     else if(a==='m-dep')openDep();
+    else if(a==='m-bed')openBed();
     else if(a==='m-ferie')openFerie();
     else if(a==='fdel')delFerie(arg);
     else if(a==='m-jar')openJar();
@@ -1431,7 +1492,7 @@ function fieldsOf(){
   for(id in S.events)if(own(S.events,id)&&/^[A-Za-z0-9_-]{1,40}$/.test(id))f['e:'+id]=JSON.stringify(S.events[id]);
   for(k in S.days)if(own(S.days,k)&&validDate(k)&&k>=lim)for(i=0;i<2;i++){var o=S.days[k]&&S.days[k][KIDS[i].id];if(o&&typeof o==='object'&&Object.keys(o).length)f['d:'+k+':'+KIDS[i].id]=JSON.stringify(o)}
   f['c:dish']=JSON.stringify(S.dish);f['c:jar']=JSON.stringify(S.jar);f['c:dep']=JSON.stringify(S.dep);f['c:ferie']=JSON.stringify(S.ferie);
-  f['c:pick']=JSON.stringify(S.pick);f['c:rout']=JSON.stringify(S.rout);f['c:eve']=JSON.stringify(S.eve);f['c:seed']=JSON.stringify(S.seed);f['c:xtra']=JSON.stringify(S.xtra);f['c:wk']=JSON.stringify(S.wk);
+  f['c:pick']=JSON.stringify(S.pick);f['c:rout']=JSON.stringify(S.rout);f['c:eve']=JSON.stringify(S.eve);f['c:seed']=JSON.stringify(S.seed);f['c:xtra']=JSON.stringify(S.xtra);f['c:bed']=JSON.stringify(S.bed);f['c:wk']=JSON.stringify(S.wk);
   for(i=0;i<2;i++){var ph=foto(KIDS[i].id);if(ph)f['p:'+KIDS[i].id]=JSON.stringify(ph)}
   return f;
 }
