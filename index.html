@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <div class="date"><span id="dn">&nbsp;</span><small id="dg">&nbsp;</small></div>
   <div class="wx" id="wx" aria-label="Vejret"></div>
   <button class="hb" id="peek" aria-label="Kig på den anden rutine"></button>
-  <button class="hb" data-hold="parent" data-hint="åbne forældremenuen" aria-label="Forældre (hold nede)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="hb" id="gear" data-hold="parent" data-hint="åbne forældremenuen" aria-label="Forældre (hold nede)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <style>
@@ -277,6 +277,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .drow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .drow .evr{flex:1;border:0}
 .drow .ed{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);font-weight:800;font-size:14px;margin-left:8px}
+#gear{position:relative}
+#gear::before{content:'';position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bg);display:none}
+#gear[data-sy=ok]::before{display:block;background:#2fa84f}
+#gear[data-sy=bad]::before{display:block;background:var(--red)}
+#gear[data-sy=off]::before{display:block;background:#e0a100}
+.bkr{display:flex;align-items:center;min-height:58px;border-bottom:1px solid var(--line)}
+.bkr div{flex:1;min-width:0}
+.bkr b{display:block;font-size:16px;font-weight:800}
+.bkr small{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.bkr button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;font-weight:800}
+.warn{background:#fff3cd;color:#5c4400;border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;margin:8px 0}
 .tkctl{display:flex;flex-wrap:wrap;align-items:center;margin:10px 0 2px}
 .tkctl .seg{margin:0 8px 8px 0}
 .tkg{margin-top:4px}
@@ -347,7 +358,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <script>
 (function(){
-var APP_V='4.4.2';
+var APP_V='5.0.0';
 var CLOUD='M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 15z';
 var IC={
 bed:'<path d="M2 19V6M2 14h20v5M22 14v-1.5A3.5 3.5 0 0 0 18.5 9H11v5"/><circle cx="6.5" cy="11" r="2"/>',
@@ -491,7 +502,7 @@ function fromRaw(c){
         if(many){if(!wo[vn])wo[vn]={};wo[vn][dw]=mo;wany=true}}}
     if(wany)s.wk[KIDS[wq].id]=wo}}
   if(c.foto&&typeof c.foto==='object'){for(var u=0;u<2;u++){var ph=okFoto(c.foto[KIDS[u].id]);if(ph)s.foto[KIDS[u].id]=ph}}
-  if(c.seed&&typeof c.seed==='object')s.seed={akt1:c.seed.akt1===true,ferie1:c.seed.ferie1===true,fix1:c.seed.fix1===true};
+  if(c.seed&&typeof c.seed==='object')s.seed={akt1:c.seed.akt1===true,ferie1:c.seed.ferie1===true,fix1:c.seed.fix1===true,fix2:c.seed.fix2===true};
   else if(c.seed==='akt1')s.seed={akt1:true};
   return s;
 }
@@ -686,6 +697,7 @@ function peeking(){return peekUntil>Date.now()}
 function curView(){var a=autoView(new Date());return peeking()?(a==='morgen'?'aften':'morgen'):a}
 
 function renderTop(){
+  var gr=$('gear');if(gr){var sy=!SY.code?'off':SY.fail>1?'bad':'ok';if(gr.getAttribute('data-sy')!==sy){gr.setAttribute('data-sy',sy);gr.setAttribute('aria-label','Forældre (hold nede) · '+(sy==='ok'?'forbundet med databasen':sy==='bad'?'kan ikke nå databasen':'kun denne enhed'))}}
   var n=new Date(),h=n.getHours(),info=dayInfo(n),sub;
   $('clock').textContent=p2(h)+':'+p2(n.getMinutes());
   $('dn').textContent=longDay(n);
@@ -851,7 +863,7 @@ function tickTile(kid,t,el){
 function untick(kid,t){
   var k=curDay,day=clone(S.days[k]);
   if(!day[kid]||day[kid][t]!==true)return;
-  delete day[kid][t];S.days[k]=day;persist();renderKids();
+  day[kid][t]=false;S.days[k]=day;persist();renderKids();
 }
 function shake(el){if(!el)return;el.className=el.className.replace(/ shake/g,'')+' shake';setTimeout(function(){el.className=el.className.replace(/ shake/g,'')},400)}
 function celebrate(kid,g,c,full){
@@ -1169,7 +1181,9 @@ document.addEventListener('click',function(ev){
     else if(a==='f-del')delFoto(arg);
     else if(a==='f-rot')rotFoto();
     else if(a==='s-conn')syncConnect();
-    else if(a==='s-up')syncUpload();
+    else if(a==='s-bak'||a==='bk-list')openBackups();
+    else if(a==='bk-r')askRestore(arg);
+    else if(a==='bk-go')doRestore(arg);
     else if(a==='s-copy')copyLink();
     else if(a==='s-share'){try{navigator.share({title:'Familietavle',url:famLink()})}catch(e){copyLink()}}
     else if(a==='s-off'){SY={code:'',rev:0,last:{},q:{},fail:0};saveSY();closeDlg();toast('Deling er slået fra på denne enhed')}
@@ -1189,7 +1203,7 @@ function covered(who,title,d){
   for(var id in S.events){if(!own(S.events,id))continue;var e=norm(S.events[id]);if(e&&e.weekly&&e.who===who&&e.title.toLowerCase()===title.toLowerCase()&&e.days.indexOf(d)>-1)return true}
   return false;
 }
-function addWeekly(list){
+function addWeekly(list,sd){
   var n=0,today=key(new Date());
   for(var i=0;i<list.length&&i<30;i++){
     var it=list[i];if(!it||typeof it!=='object')continue;
@@ -1197,7 +1211,8 @@ function addWeekly(list){
     if(!title)continue;
     for(var j=0;j<src.length;j++)if(!covered(who,title,src[j]))rest.push(src[j]);
     if(!rest.length)continue;
-    S.events[newId()]={title:title,date:today,time:validTime(it.h),who:who,weekly:true,days:rest,icon:own(ACT,it.i)?it.i:'',created:Date.now()};
+    var nid=newId();S.events[nid]={title:title,date:today,time:validTime(it.h),who:who,weekly:true,days:rest,icon:own(ACT,it.i)?it.i:'',created:Date.now()};
+    if(sd)S.events[nid].sd=true;
     n+=rest.length;
   }
   return n;
@@ -1216,11 +1231,33 @@ function importHash(){
 var FASTE=[{t:'Fodbold',w:'yusuf',d:[2,4],i:'ball'},{t:'Svømning',w:'yusuf',d:[3],i:'swim'},{t:'Svømning',w:'elias',d:[4],i:'swim'}];
 function seedOnce(){
   var msg='',ch=false;
-  if(!S.seed.akt1){var n=addWeekly(FASTE);S.seed.akt1=true;ch=true;if(n)msg=addedMsg(n)}
+  if(!S.seed.akt1){var n=addWeekly(FASTE,true);S.seed.akt1=true;ch=true;if(n)msg=addedMsg(n)}
   if(!S.seed.ferie1){var has=false;for(var i=0;i<S.ferie.length;i++)if(S.ferie[i].f<='2026-12-24'&&S.ferie[i].to>='2026-12-24')has=true;if(!has&&key(new Date())<='2027-01-03')S.ferie.push({id:newId('f'),t:'Juleferie',f:'2026-12-19',to:'2027-01-03'});S.seed.ferie1=true;ch=true}
   if(!S.seed.fix1){var rm=0;for(var id in S.events){if(!own(S.events,id))continue;var e=norm(S.events[id]);if(e&&e.who===KIDS[1].id&&evIcon(e)==='ball'){delete S.events[id];rm++}}S.seed.fix1=true;ch=true;if(rm)msg='Fodbold for Elías er fjernet'}
+  if(!S.seed.fix2&&!SY.code){fixTimes();ch=true}
   if(ch)persist();
   if(msg)toast(msg);
+}
+/* one-time: put back the activity times that were lost (Yusuf fodbold torsdag 16:20, Elías svømning torsdag 17:00) */
+function fixTime(who,low,title,icon,dw,tm,nid){
+  var id,e,hit=null;
+  for(id in S.events){if(!own(S.events,id))continue;e=norm(S.events[id]);if(!e||!e.weekly||e.who!==who||e.title.toLowerCase().indexOf(low)<0||e.days.indexOf(dw)<0)continue;if(e.time)return;hit=id}
+  if(hit){var r=S.events[hit],ds=dayList(r.days);if(ds.length<=1){r.time=tm;return}r.days=ds.filter(function(x){return x!==dw})}
+  if(!own(S.events,nid))S.events[nid]={title:title,date:key(new Date()),time:tm,who:who,weekly:true,days:[dw],icon:icon,created:Date.now()};
+}
+function fixTimes(){fixTime(KIDS[0].id,'fodbold','Fodbold','ball',4,'16:20','fy4');fixTime(KIDS[1].id,'svømning','Svømning','swim',4,'17:00','se4');S.seed.fix2=true}
+/* the same weekly activity twice (e.g. from two devices) is kept once; the one with a time wins */
+function dedupeEvents(){
+  var l=[],id,i,j,rm=0,cov={};
+  for(id in S.events)if(own(S.events,id)){var e=norm(S.events[id]);if(e&&e.weekly&&e.title)l.push({id:id,e:e})}
+  l.sort(function(a,b){var ta=a.e.time?0:1,tb=b.e.time?0:1;if(ta!==tb)return ta-tb;var ca=+a.e.created||0,cb=+b.e.created||0;if(ca!==cb)return ca-cb;return a.id<b.id?-1:a.id>b.id?1:0});
+  for(i=0;i<l.length;i++){
+    var x=l[i].e,base=x.who+'|'+x.title.toLowerCase().replace(/\s+/g,' ').trim()+'|',red=true;
+    for(j=0;j<x.days.length;j++){var c=cov[base+x.days[j]];if(!c||(x.time&&!c[x.time])){red=false;break}}
+    if(red){delete S.events[l[i].id];rm++;continue}
+    for(j=0;j<x.days.length;j++){var k2=base+x.days[j];if(!cov[k2])cov[k2]={};cov[k2][x.time||'']=1}
+  }
+  return rm;
 }
 
 /* ---------- tasks per weekday (on/off from a list) ---------- */
@@ -1367,7 +1404,7 @@ function openCrop(kid,img,rot,url){
   cropDraw();
 }
 document.addEventListener('mousemove',function(e){if(FT&&FT.m)FT.m(e)});
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__t={ft:function(){return FT},ori:function(v){if(v!==undefined)ORI_AUTO=v;return ORI_AUTO},s:function(){return S}};
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.__t={p:function(){persist();renderAll()},sy:function(){return SY},ft:function(){return FT},ori:function(v){if(v!==undefined)ORI_AUTO=v;return ORI_AUTO},s:function(){return S}};
 document.addEventListener('mouseup',function(){if(FT&&FT.up)FT.up()});
 function cropSave(){
   if(!FT)return;var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,160);ftDraw(x,160);
@@ -1384,8 +1421,11 @@ function delFoto(kid){
 /* ---------- shared database (Vercel API + Upstash) ---------- */
 var SY={code:'',rev:0,last:{},q:{},fail:0},syBusy=false,syNext=0,syPoll=0;
 /* after an app update, fetch everything once: an older version may have skipped fields it did not know (e.g. photos) */
-function loadSY(){try{var c=JSON.parse(localStorage.getItem(LSS));if(c&&typeof c.code==='string'&&c.code){SY={code:c.code,rev:c.av===APP_V?(+c.rev||0):0,last:c.last||{},q:c.q||{},fail:0}}}catch(e){}}
-function saveSY(){try{localStorage.setItem(LSS,JSON.stringify({code:SY.code,rev:SY.rev,last:SY.last,q:SY.q,av:APP_V}))}catch(e){}}
+/* rev starts at 0 on every load, so the page always pulls the newest data from the database first */
+function loadSY(){try{var c=JSON.parse(localStorage.getItem(LSS));if(c&&typeof c.code==='string'&&c.code){SY={code:c.code,rev:0,last:c.last||{},q:c.q||{},fail:0}}}catch(e){}}
+function saveSY(){try{localStorage.setItem(LSS,JSON.stringify({code:SY.code,rev:SY.rev,last:SY.last,q:SY.q}))}catch(e){}}
+function pobj(s){try{var o=JSON.parse(s);return o&&typeof o==='object'&&!(o instanceof Array)?o:null}catch(e){return null}}
+function extend(a,b){for(var k in b)if(own(b,k))a[k]=b[k];return a}
 function fieldsOf(){
   var f={},id,k,i,lim=key(addD(new Date(),-60));
   for(id in S.events)if(own(S.events,id)&&/^[A-Za-z0-9_-]{1,40}$/.test(id))f['e:'+id]=JSON.stringify(S.events[id]);
@@ -1415,9 +1455,9 @@ function queueDiff(){
   if(SY.pend){var p=SY.pend;SY.pend=null;applySnap(p.data,p.rev,true)}
   flush();
 }
-function api(method,body,cb){
+function api(method,body,cb,qs){
   try{
-    var x=new XMLHttpRequest();x.open(method,'/api/sync'+(method==='GET'?'?rev='+SY.rev+'&_='+Date.now():''),true);
+    var x=new XMLHttpRequest();x.open(method,'/api/sync'+(qs?'?'+qs+'&_='+Date.now():method==='GET'?'?rev='+SY.rev+'&_='+Date.now():''),true);
     x.timeout=20000;x.setRequestHeader('X-Fam',SY.code);if(body)x.setRequestHeader('Content-Type','application/json');
     x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(x.status,j)};
     x.onerror=x.ontimeout=function(){cb(0,null)};
@@ -1450,23 +1490,70 @@ function poll(){
     for(var g in SY.q)if(own(SY.q,g)){flush();break}
   });
 }
-function applySnap(data,rev,force){
+/* Server data wins for fields both sides have. Local data the database has never seen is kept and sent up.
+   A field is only removed locally when the database no longer has it AND this device had already synced it (deleted elsewhere).
+   Ticks (d:) are merged per task. replace=true is used for restoring a backup. */
+function applySnap(data,rev,force,replace){
   if(!force&&(isOpen()||Date.now()-lastTap<1500||HOLD)){SY.pend={data:data,rev:rev};return}
   SY.pend=null;
-  var merged={},f;
+  var merged={},f,cur=fieldsOf(),srvSeed=null,up=false;
   for(f in data)if(own(data,f)&&f!=='_rev')merged[f]=data[f];
-  for(f in SY.q)if(own(SY.q,f)){if(SY.q[f]===null)delete merged[f];else merged[f]=SY.q[f]}
+  if(!replace){
+    srvSeed=pobj(merged['c:seed']||'');
+    for(f in cur){if(!own(cur,f))continue;
+      if(own(merged,f)){
+        if(f.indexOf('d:')===0&&cur[f]!==merged[f]&&!own(SY.q,f)){var a=pobj(cur[f]),b=pobj(merged[f]),miss=false,x;
+          if(a&&b){for(x in a)if(own(a,x)&&!own(b,x)){miss=true;break}if(miss){merged[f]=JSON.stringify(extend(extend({},a),b));SY.q[f]=merged[f];up=true}}}
+        continue;
+      }
+      if(own(SY.q,f)||own(SY.last,f))continue;
+      if(f.indexOf('e:')===0&&srvSeed&&srvSeed.akt1){var se=pobj(cur[f]);if(se&&se.sd===true)continue}
+      merged[f]=cur[f];SY.q[f]=cur[f];up=true;
+    }
+  }
+  for(f in SY.q)if(own(SY.q,f)){
+    if(SY.q[f]===null){delete merged[f];continue}
+    if(f.indexOf('d:')===0&&own(merged,f)){var p=pobj(SY.q[f]),o=pobj(merged[f]);merged[f]=p&&o?JSON.stringify(extend(o,p)):SY.q[f]}
+    else merged[f]=SY.q[f];
+  }
   S=fromFields(merged);SY.rev=rev;SY.last=fieldsOf();
+  var fix=false;if(SY.code&&!S.seed.fix2){fixTimes();fix=true}
+  if(dedupeEvents()||fix)up=true;
   saveLocal();saveSY();renderAll();
+  if(up)queueDiff();
+}
+function bkLabel(id){var d=parse(id.slice(0,10));return id.length>10?longDay(d)+' kl. '+id.slice(11,13)+':'+id.slice(13,15):longDay(d)}
+function bkNote(id){return id.length>10?'Lige før en gendannelse':'Som tavlen så ud ved dagens start'}
+function openBackups(){
+  openDlg(head('Sikkerhedskopier')+'<p class="lead">Databasen gemmer automatisk en kopi af hele tavlen hver dag, før den første ændring. Kopierne gemmes i 30 dage.</p><div id="bk"><p class="meta">Henter …</p></div>');
+  api('GET',null,function(st,j){
+    var el=$('bk');if(!el)return;
+    if(st!==200||!j||!j.backups){el.innerHTML='<p class="err">Kunne ikke hente kopierne. Prøv igen.</p>';return}
+    if(!j.backups.length){el.innerHTML='<p class="none">Der er ingen kopier endnu. Den første bliver gemt ved næste ændring på tavlen.</p>';return}
+    var h='';for(var i=0;i<j.backups.length;i++){var b=j.backups[i];h+='<div class="bkr"><div><b>'+esc(bkLabel(b.id))+'</b><small>'+esc(bkNote(b.id))+' · '+b.events+' aftaler · '+b.days+' dage med flueben</small></div><button type="button" class="sec" data-act="bk-r" data-arg="'+esc(b.id)+'">Gendan</button></div>'}
+    el.innerHTML=h;
+  },'backups=1');
+}
+function askRestore(id){
+  openDlg(head('Gendan tavlen?')+'<p class="lead">Tavlen bliver sat tilbage til '+esc(bkLabel(id))+'. Det, der er ændret siden, forsvinder på alle enheder. Tavlen, som den er nu, gemmes først som en kopi, så du kan fortryde.</p><div class="btns"><button type="button" class="pri" data-act="bk-go" data-arg="'+esc(id)+'">Gendan</button><button type="button" class="sec" data-act="bk-list">Annuller</button></div>');
+}
+function doRestore(id){
+  if(syBusy){toast('Vent et øjeblik og prøv igen');return}
+  syBusy=true;toast('Gendanner …');
+  api('POST',{restore:id},function(st,j){
+    syBusy=false;
+    if(st!==200||!j||typeof j.rev!=='number'){toast('Kunne ikke gendanne. Prøv igen.');return}
+    SY.q={};SY.last=fieldsOf();closeDlg();applySnap(j.data||{},j.rev,true,true);toast('Tavlen er gendannet');
+  });
 }
 function famLink(){return location.protocol+'//'+location.host+'/#fam='+encodeURIComponent(SY.code)}
 function openSync(){
   var h=head('Deling mellem enheder');
   if(SY.code){
     h+='<p class="meta">'+svg('cloud')+'&nbsp;'+(SY.fail>1?'Kan ikke nå databasen lige nu – prøver igen':'Forbundet'+(SY.lastOk?' · senest '+p2(new Date(SY.lastOk).getHours())+':'+p2(new Date(SY.lastOk).getMinutes()):''))+'</p>';
-    h+='<label class="lb" for="s-l">Forbind-link til jeres telefoner</label><input id="s-l" type="text" readonly value="'+esc(famLink())+'"><div class="btns">'+(navigator.share?'<button type="button" class="pri" data-act="s-share">Del link</button>':'')+'<button type="button" class="sec" data-act="s-copy">Kopiér link</button></div><p class="lead" style="font-size:14px">Send linket til jeres telefoner, f.eks. med AirDrop eller sms. Når man åbner det, forbinder telefonen sig selv. Alle med linket kan se og rette tavlen, så del det kun i familien.</p><div class="btns"><button type="button" class="sec del" data-act="s-off">Slå deling fra på denne enhed</button></div>';
+    h+='<div class="btns" style="margin-top:4px"><button type="button" class="sec" data-act="s-bak">Sikkerhedskopier</button></div>'+(STORE_OK?'':'<p class="warn">Safari gemmer ikke data på denne enhed. Slå privat browsing fra.</p>')+'<label class="lb" for="s-l">Forbind-link til jeres telefoner</label><input id="s-l" type="text" readonly value="'+esc(famLink())+'"><div class="btns">'+(navigator.share?'<button type="button" class="pri" data-act="s-share">Del link</button>':'')+'<button type="button" class="sec" data-act="s-copy">Kopiér link</button></div><p class="lead" style="font-size:14px">Send linket til jeres telefoner, f.eks. med AirDrop eller sms. Når man åbner det, forbinder telefonen sig selv. Alle med linket kan se og rette tavlen, så del det kun i familien.</p><div class="btns"><button type="button" class="sec del" data-act="s-off">Slå deling fra på denne enhed</button></div>';
   }else{
-    h+='<p class="lead">Forbind iPad\'en først med familiekoden (FAMILIE_KODE fra Vercel). Bagefter kan den dele et link, så telefonerne forbinder sig med ét tryk. I appen på hjemmeskærmen kan du sætte linket ind her.</p><label class="lb" for="s-c">Familiekode</label><input id="s-c" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Familiekoden eller forbind-linket"><p class="err" id="s-e"></p><div class="btns"><button type="button" class="pri" data-act="s-conn">Forbind</button></div>';
+    h+=''+(STORE_OK?'':'<p class="warn">Safari gemmer ikke data på denne enhed. Slå privat browsing fra.</p>')+'<p class="lead">Skriv familiekoden (FAMILIE_KODE fra Vercel) eller sæt forbind-linket ind. Det, der allerede ligger på enheden, bliver lagt sammen med databasen, så intet går tabt.</p><label class="lb" for="s-c">Familiekode</label><input id="s-c" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Familiekoden eller forbind-linket"><p class="err" id="s-e"></p><div class="btns"><button type="button" class="pri" data-act="s-conn">Forbind</button></div>';
   }
   openDlg(h);
 }
@@ -1477,14 +1564,10 @@ function connectWith(code,fromLink){
     if(st===401){SY=prev;setErr('Forkert familiekode.');return}
     if(st===503){SY=prev;var ms=j&&j.missing?j.missing:[];setErr(ms.indexOf('database')>-1&&ms.indexOf('familiekode')>-1?'Vercel mangler både databasen og FAMILIE_KODE. Husk Redeploy bagefter.':ms.indexOf('database')>-1?'Vercel kan ikke finde Upstash-databasen. Tjek at den er forbundet, og lav Redeploy.':ms.indexOf('familiekode')>-1?'Vercel mangler FAMILIE_KODE (mindst 6 tegn). Husk Redeploy bagefter.':'Databasen er ikke sat op i Vercel endnu.');return}
     if(st!==200||!j||typeof j.rev!=='number'){SY=prev;setErr('Kunne ikke forbinde. Prøv igen.');return}
-    var keys=0;for(var f in (j.data||{}))if(own(j.data,f)&&f!=='_rev')keys++;
-    if(!keys){
-      if(fromLink){SY=prev;toast('Forbind iPad\'en først – så virker linket');return}
-      SY=prev;SY.pendCode=code;SY.pendRev=j.rev;
-      openDlg(head('Tom database')+'<p class="lead">Databasen er tom. Skal denne enhed sende sine aftaler, flueben og stjerner op? Gør det kun på iPad\'en med tavlen.</p><div class="btns"><button type="button" class="pri" data-act="s-up">Ja, send op</button><button type="button" class="sec" data-close>Annuller</button></div>');
-      return;
-    }
-    SY.rev=j.rev;SY.q={};if(isOpen())closeDlg();applySnap(j.data,j.rev,true);toast('Forbundet – data er hentet');
+    var keys=0;for(var f in (j.data||{}))if(own(j.data,f))keys++;
+    if(isOpen())closeDlg();
+    applySnap(j.data||{},j.rev,true);saveSY();
+    toast(keys?'Forbundet – data er lagt sammen med databasen':'Forbundet – denne enheds data er gemt i databasen');
   });
 }
 function syncConnect(){
@@ -1492,10 +1575,6 @@ function syncConnect(){
   if(m){try{code=decodeURIComponent(m[1])}catch(e){code=m[1]}}
   if(code.length<6){setErr('Koden skal være mindst 6 tegn.');return}
   setErr('Forbinder …');connectWith(code,false);
-}
-function syncUpload(){
-  var code=SY.pendCode,rev=SY.pendRev;if(!code)return;
-  SY={code:code,rev:rev,last:{},q:{},fail:0};saveSY();closeDlg();queueDiff();toast('Forbundet – tavlens data er sendt op');
 }
 function famHash(){
   var h=location.hash||'';
@@ -1545,6 +1624,8 @@ window.addEventListener('resize',setH);
 window.addEventListener('orientationchange',function(){setTimeout(setH,300)});
 window.addEventListener('hashchange',function(){importHash();famHash();renderAll()});
 
+var STORE_OK=true;try{localStorage.setItem('ft-t','1');localStorage.removeItem('ft-t')}catch(e){STORE_OK=false}
+if(!STORE_OK)setTimeout(function(){toast('Safari gemmer ikke data her. Slå privat browsing fra.')},1500);
 setH();load();loadSY();loadWx();seedOnce();importHash();lastView=curView();renderAll();famHash();
 if(!WX||Date.now()-WX.t>30*60e3)fetchWx();
 setTimeout(function(){if(SY.code){flush();poll()}},800);

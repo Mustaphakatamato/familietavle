@@ -19,9 +19,16 @@ Familietavle til en iPad på køkkenbordet. Siden er én statisk fil (`index.htm
 1. I Vercel-projektet: **Storage → Upstash for Redis → Connect to project**. Det giver `KV_REST_API_URL` og `KV_REST_API_TOKEN`.
 2. **Settings → Environment Variables**: tilføj `FAMILIE_KODE` med en kode på mindst 6 tegn.
 3. Lav en ny deploy (Deployments → Redeploy), så variablerne kommer med.
-4. På iPad'en: Forældre → Deling mellem enheder → skriv koden. Den første enhed sender sine data op. Telefonerne henter dem bagefter.
+4. På hver enhed: Forældre → Deling mellem enheder → skriv koden, eller åbn forbind-linket fra en enhed, der allerede er forbundet.
 
-Uden disse trin kører tavlen helt lokalt på iPad'en.
+Sådan gemmes data:
+- Databasen er det fælles udgangspunkt. Hver ændring sendes op med det samme, og tavlen henter alt fra databasen, hver gang siden indlæses, og hvert halve minut.
+- Når en enhed forbindes, lægges dens data sammen med databasens. Intet bliver kasseret. Er en fast aktivitet kommet med to gange, beholdes den med klokkeslæt.
+- Flueben flettes pr. opgave, så to enheder ikke overskriver hinanden. Et flueben, der fjernes, gemmes som "fjernet".
+- Før dagens første ændring gemmer databasen en kopi af hele tavlen. Kopierne gemmes i 30 dage og kan gendannes under Deling mellem enheder → Sikkerhedskopier.
+- Prikken på tandhjulet viser status: grøn = forbundet, rød = kan ikke nå databasen, orange = kun denne enhed.
+
+Uden disse trin kører tavlen helt lokalt på enheden.
 
 ## Ny version
 Ret `APP_V` i `index.html`, og ret `version.json` til samme værdi, så iPad'en henter den nye version.
