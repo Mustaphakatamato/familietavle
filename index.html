@@ -310,7 +310,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <script>
 (function(){
-var APP_V='4.1.1';
+var APP_V='4.2.0';
 var CLOUD='M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 15z';
 var IC={
 bed:'<path d="M2 19V6M2 14h20v5M22 14v-1.5A3.5 3.5 0 0 0 18.5 9H11v5"/><circle cx="6.5" cy="11" r="2"/>',
@@ -1102,6 +1102,9 @@ document.addEventListener('click',function(ev){
     else if(a==='m-eve')openEve();
     else if(a==='m-sync')openSync();
     else if(a==='s-conn')syncConnect();
+    else if(a==='s-up')syncUpload();
+    else if(a==='s-copy')copyLink();
+    else if(a==='s-share'){try{navigator.share({title:'Familietavle',url:famLink()})}catch(e){copyLink()}}
     else if(a==='s-off'){SY={code:'',rev:0,last:{},q:{},fail:0};saveSY();closeDlg();toast('Deling er slået fra på denne enhed')}
     else if(a.indexOf('re-')===0)reAct(a,arg);
     return;
@@ -1228,29 +1231,55 @@ function applySnap(data,rev,force){
   S=fromFields(merged);SY.rev=rev;SY.last=fieldsOf();
   saveLocal();saveSY();renderAll();
 }
+function famLink(){return location.protocol+'//'+location.host+'/#fam='+encodeURIComponent(SY.code)}
 function openSync(){
-  var h=head('Deling mellem enheder')+'<p class="lead">Med en fælles database kan I se og rette tavlen fra jeres telefoner. Den kræver, at Upstash og en familiekode (FAMILIE_KODE) er sat op i Vercel-projektet.</p>';
+  var h=head('Deling mellem enheder');
   if(SY.code){
-    h+='<p class="meta">'+svg('cloud')+'&nbsp;'+(SY.fail>1?'Kan ikke nå databasen lige nu – prøver igen':'Forbundet'+(SY.lastOk?' · senest '+p2(new Date(SY.lastOk).getHours())+':'+p2(new Date(SY.lastOk).getMinutes()):''))+'</p><div class="btns"><button type="button" class="sec del" data-act="s-off">Slå deling fra på denne enhed</button></div>';
+    h+='<p class="meta">'+svg('cloud')+'&nbsp;'+(SY.fail>1?'Kan ikke nå databasen lige nu – prøver igen':'Forbundet'+(SY.lastOk?' · senest '+p2(new Date(SY.lastOk).getHours())+':'+p2(new Date(SY.lastOk).getMinutes()):''))+'</p>';
+    h+='<label class="lb" for="s-l">Forbind-link til jeres telefoner</label><input id="s-l" type="text" readonly value="'+esc(famLink())+'"><div class="btns">'+(navigator.share?'<button type="button" class="pri" data-act="s-share">Del link</button>':'')+'<button type="button" class="sec" data-act="s-copy">Kopiér link</button></div><p class="lead" style="font-size:14px">Send linket til jeres telefoner, f.eks. med AirDrop eller sms. Når man åbner det, forbinder telefonen sig selv. Alle med linket kan se og rette tavlen, så del det kun i familien.</p><div class="btns"><button type="button" class="sec del" data-act="s-off">Slå deling fra på denne enhed</button></div>';
   }else{
-    h+='<label class="lb" for="s-c">Familiekode</label><input id="s-c" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Samme kode som FAMILIE_KODE i Vercel"><p class="err" id="s-e"></p><div class="btns"><button type="button" class="pri" data-act="s-conn">Forbind</button></div><p class="lead" style="font-size:14px">Den første enhed, der forbinder (iPad\'en), sender sine data op. De næste henter dem.</p>';
+    h+='<p class="lead">Forbind iPad\'en først med familiekoden (FAMILIE_KODE fra Vercel). Bagefter kan den dele et link, så telefonerne forbinder sig med ét tryk.</p><label class="lb" for="s-c">Familiekode</label><input id="s-c" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Samme kode som FAMILIE_KODE i Vercel"><p class="err" id="s-e"></p><div class="btns"><button type="button" class="pri" data-act="s-conn">Forbind</button></div>';
   }
   openDlg(h);
 }
-function syncConnect(){
-  var code=clean($('s-c').value,100),err=$('s-e');
-  if(code.length<6){err.textContent='Koden skal være mindst 6 tegn.';return}
-  err.textContent='Forbinder …';
+function setErr(m){var e=$('s-e');if(e)e.textContent=m;else toast(m)}
+function connectWith(code,fromLink){
   var prev=SY;SY={code:code,rev:-1,last:{},q:{},fail:0};
   api('GET',null,function(st,j){
-    if(st===401){SY=prev;err.textContent='Forkert familiekode.';return}
-    if(st===503){SY=prev;var ms=j&&j.missing?j.missing:[];err.textContent=ms.indexOf('database')>-1&&ms.indexOf('familiekode')>-1?'Vercel mangler både databasen og FAMILIE_KODE. Husk Redeploy bagefter.':ms.indexOf('database')>-1?'Vercel kan ikke finde Upstash-databasen. Tjek at den er forbundet, og lav Redeploy.':ms.indexOf('familiekode')>-1?'Vercel mangler FAMILIE_KODE (mindst 6 tegn). Husk Redeploy bagefter.':'Databasen er ikke sat op i Vercel endnu.';return}
-    if(st!==200||!j||typeof j.rev!=='number'){SY=prev;err.textContent='Kunne ikke forbinde. Prøv igen.';return}
+    if(st===401){SY=prev;setErr('Forkert familiekode.');return}
+    if(st===503){SY=prev;var ms=j&&j.missing?j.missing:[];setErr(ms.indexOf('database')>-1&&ms.indexOf('familiekode')>-1?'Vercel mangler både databasen og FAMILIE_KODE. Husk Redeploy bagefter.':ms.indexOf('database')>-1?'Vercel kan ikke finde Upstash-databasen. Tjek at den er forbundet, og lav Redeploy.':ms.indexOf('familiekode')>-1?'Vercel mangler FAMILIE_KODE (mindst 6 tegn). Husk Redeploy bagefter.':'Databasen er ikke sat op i Vercel endnu.');return}
+    if(st!==200||!j||typeof j.rev!=='number'){SY=prev;setErr('Kunne ikke forbinde. Prøv igen.');return}
     var keys=0;for(var f in (j.data||{}))if(own(j.data,f)&&f!=='_rev')keys++;
-    SY.rev=j.rev;
-    if(!keys){SY.last={};saveSY();closeDlg();queueDiff();toast('Forbundet – tavlens data er sendt op')}
-    else{SY.q={};closeDlg();applySnap(j.data,j.rev,true);toast('Forbundet – data er hentet')}
+    if(!keys){
+      if(fromLink){SY=prev;toast('Forbind iPad\'en først – så virker linket');return}
+      SY=prev;SY.pendCode=code;SY.pendRev=j.rev;
+      openDlg(head('Tom database')+'<p class="lead">Databasen er tom. Skal denne enhed sende sine aftaler, flueben og stjerner op? Gør det kun på iPad\'en med tavlen.</p><div class="btns"><button type="button" class="pri" data-act="s-up">Ja, send op</button><button type="button" class="sec" data-close>Annuller</button></div>');
+      return;
+    }
+    SY.rev=j.rev;SY.q={};if(isOpen())closeDlg();applySnap(j.data,j.rev,true);toast('Forbundet – data er hentet');
   });
+}
+function syncConnect(){
+  var code=clean($('s-c').value,100);
+  if(code.length<6){setErr('Koden skal være mindst 6 tegn.');return}
+  setErr('Forbinder …');connectWith(code,false);
+}
+function syncUpload(){
+  var code=SY.pendCode,rev=SY.pendRev;if(!code)return;
+  SY={code:code,rev:rev,last:{},q:{},fail:0};saveSY();closeDlg();queueDiff();toast('Forbundet – tavlens data er sendt op');
+}
+function famHash(){
+  var h=location.hash||'';
+  if(h.indexOf('#fam=')!==0)return;
+  var code='';try{code=clean(decodeURIComponent(h.slice(5)),100)}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}
+  if(code.length<6){toast('Linket kunne ikke læses');return}
+  if(SY.code===code){toast('Denne enhed er allerede forbundet');return}
+  toast('Forbinder …');connectWith(code,true);
+}
+function copyLink(){
+  var i=$('s-l');if(!i)return;
+  try{i.removeAttribute('readonly');i.focus();i.setSelectionRange(0,i.value.length);var ok=document.execCommand('copy');i.setAttribute('readonly','');i.blur();toast(ok?'Linket er kopieret':'Markér linket og kopiér det')}catch(e){toast('Markér linket og kopiér det')}
 }
 
 /* ---------- auto-update ---------- */
@@ -1283,9 +1312,9 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){set
 window.addEventListener('pageshow',function(){setH();if(SY.code)poll()});
 window.addEventListener('resize',setH);
 window.addEventListener('orientationchange',function(){setTimeout(setH,300)});
-window.addEventListener('hashchange',function(){importHash();renderAll()});
+window.addEventListener('hashchange',function(){importHash();famHash();renderAll()});
 
-setH();load();loadSY();loadWx();seedOnce();importHash();lastView=curView();renderAll();
+setH();load();loadSY();loadWx();seedOnce();importHash();lastView=curView();renderAll();famHash();
 if(!WX||Date.now()-WX.t>30*60e3)fetchWx();
 setTimeout(function(){if(SY.code){flush();poll()}},800);
 setInterval(tick,10000);
