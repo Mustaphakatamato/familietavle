@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 </header>
 
 <style>
-.main{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-gap:16px;padding:0 16px 16px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-gap:16px;padding:0 16px 16px}
 .kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:14px;align-content:start}
 .jar{grid-column:1/-1;display:flex;align-items:center;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:8px 16px;min-height:50px}
 .jar .ic{flex:none;width:28px;height:28px;color:var(--gold);margin-right:8px}
@@ -153,7 +153,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .th{display:flex;align-items:center}
 .th.tm{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .chipf{margin-left:auto;font-size:13px;font-weight:900;color:var(--gold2);background:var(--fri);border-radius:999px;padding:3px 10px}
-.dish,.dep{display:flex;align-items:center;margin:8px 0 2px}
+.dep{display:flex;align-items:center;margin:8px 0 2px}
+.dish2{display:flex;align-items:center;margin:6px 0 2px;min-height:44px}
+.dish2 .pl{flex:none;display:flex;width:32px;height:32px;border-radius:50%;background:var(--kc);color:#fff;font-size:14px;font-weight:900;align-items:center;justify-content:center;margin-right:10px}
+.dish2 .dtx{flex:1;font-size:15px;font-weight:700;color:var(--mute);line-height:1.25}
+.dish2 b{color:var(--kt);font-weight:900}
+.swap2{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);line-height:0;margin-left:8px}
+.swap2 .ic{width:20px;height:20px}
 .plate{flex:none;display:flex;width:58px;height:58px;border-radius:50%;background:var(--kc);align-items:center;justify-content:center;margin-right:14px}
 .plate span{display:flex;width:43px;height:43px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);color:#fff;font-size:21px;font-weight:900;align-items:center;justify-content:center}
 .dt small,.dt em{display:block;font-size:14px;font-weight:700;color:var(--mute);font-style:normal}
@@ -199,9 +205,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .wn{font-size:19px;font-weight:900;line-height:1.2}
 .wf{font-size:10px;font-weight:900;color:var(--gold2);line-height:1.2;height:12px;overflow:hidden}
 .wp{width:24px;height:24px;margin:3px auto 6px;border-radius:50%;font-size:12px;font-weight:900;line-height:24px}
-.wc .wi{display:flex;width:30px;height:30px;margin:0 auto 1px;border-radius:50%;align-items:center;justify-content:center}
+.wc .wi{display:flex;width:30px;height:30px;margin:6px auto 1px;border-radius:50%;align-items:center;justify-content:center}
 .wi .ic{width:18px;height:18px;stroke-width:2.2}
-.wt{font-size:11px;font-weight:800;color:var(--mute);line-height:1.2;margin-bottom:4px}
+.wt{font-size:11px;font-weight:800;color:var(--mute);line-height:1.2}
+.wl{font-size:10px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1px;margin-bottom:6px;letter-spacing:-.2px}
 .wx2{font-size:12px;font-weight:900;color:var(--mute)}
 .soon{flex:none;border-top:1px solid var(--line);padding-top:4px}
 .soon h4{margin:4px 0 0;font-size:13px;font-weight:800;color:var(--mute)}
@@ -231,7 +238,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .dh .sp{flex:none;width:90px}
 .dlg p.lead{margin:0 0 6px;color:var(--mute);font-weight:700}
 .dlg label.lb{display:block;font-weight:800;font-size:14px;margin:14px 0 6px;color:var(--mute)}
-.dlg input[type=text],.dlg input[type=date],.dlg input[type=time]{display:block;width:100%;font:inherit;font-size:16px;font-weight:700;padding:9px 12px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);-webkit-appearance:none}
+.dlg input[type=text],.dlg input[type=date],.dlg input[type=time],.dlg input[type=number]{display:block;width:100%;font:inherit;font-size:16px;font-weight:700;padding:9px 12px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);-webkit-appearance:none}
+.jrow{display:flex;flex-wrap:wrap}
+.jrow>div{margin-right:22px}
+.stp{display:flex;align-items:center}
+.stp button{flex:none;width:50px;height:50px;border-radius:14px;border:2px solid var(--line);font-size:26px;font-weight:900;line-height:1}
+.stp input{width:86px!important;margin:0 8px;text-align:center;font-size:21px!important;font-weight:900!important;-moz-appearance:textfield}
+.jb{border-top:1px solid var(--line);margin-top:14px}
 .tline{display:flex;align-items:center}
 .tline input{flex:1}
 .tline button{flex:none;width:48px;height:48px;margin-left:8px;border-radius:14px;border:2px solid var(--line);line-height:0}
@@ -297,7 +310,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <script>
 (function(){
-var APP_V='4.0.0';
+var APP_V='4.1.0';
 var CLOUD='M7 15h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 15z';
 var IC={
 bed:'<path d="M2 19V6M2 14h20v5M22 14v-1.5A3.5 3.5 0 0 0 18.5 9H11v5"/><circle cx="6.5" cy="11" r="2"/>',
@@ -419,7 +432,7 @@ function dayInfo(d){
 function fresh(){return {v:4,events:{},days:{},dish:null,jar:{mode:'faelles'},dep:{on:true,t:'07:45',d:[1,2,3,4,5]},ferie:[],pick:{w:{},o:{}},rout:{},eve:'14:00',seed:{}}}
 var S=fresh();
 function okTiles(l){if(!l||!l.length||l.length>8)return null;var o=[];for(var i=0;i<l.length;i++){var t=l[i];if(!t||typeof t.k!=='string'||!/^[A-Za-z0-9_]{1,30}$/.test(t.k)||typeof t.t!=='string')continue;o.push({k:t.k,t:t.t.slice(0,30),i:IC[t.i]?t.i:'star',r:t.r===true,sk:t.sk===true})}return o.length?o:null}
-function okGoal(g){return g&&typeof g==='object'&&+g.n>=1&&+g.n<=60&&typeof g.r==='string'&&g.r?{n:Math.floor(+g.n),r:g.r.slice(0,40),s:validDate(g.s)?g.s:key(new Date())}:null}
+function okGoal(g){return g&&typeof g==='object'&&+g.n>=1&&+g.n<=100&&typeof g.r==='string'&&g.r?{n:Math.floor(+g.n),r:g.r.slice(0,40),s:validDate(g.s)?g.s:key(new Date()),adj:typeof g.adj==='number'&&isFinite(g.adj)?Math.max(-999,Math.min(999,Math.round(g.adj))):0}:null}
 function okPick(p){return p&&typeof p==='object'&&typeof p.p==='string'?{p:p.p.slice(0,20),h:validTime(p.h)}:null}
 function fromRaw(c){
   var s=fresh();if(!c||typeof c!=='object')return s;
@@ -432,7 +445,7 @@ function fromRaw(c){
   if(c.pick&&typeof c.pick==='object'){var w=c.pick.w||{},o=c.pick.o||{},d;for(d=1;d<=5;d++){var pw=okPick(w[d]);if(pw)s.pick.w[d]=pw}for(d in o)if(own(o,d)&&validDate(d)){var po=okPick(o[d]);if(po)s.pick.o[d]=po}}
   if(c.rout&&typeof c.rout==='object'){for(var q=0;q<2;q++){var kr=c.rout[KIDS[q].id];if(kr&&typeof kr==='object'){var x={};for(var r=0;r<3;r++){var tl=okTiles(kr[ROUT_TYPES[r][0]]);if(tl)x[ROUT_TYPES[r][0]]=tl}s.rout[KIDS[q].id]=x}}}
   if(validTime(c.eve))s.eve=c.eve;
-  if(c.seed&&typeof c.seed==='object')s.seed={akt1:c.seed.akt1===true,ferie1:c.seed.ferie1===true};
+  if(c.seed&&typeof c.seed==='object')s.seed={akt1:c.seed.akt1===true,ferie1:c.seed.ferie1===true,fix1:c.seed.fix1===true};
   else if(c.seed==='akt1')s.seed={akt1:true};
   return s;
 }
@@ -536,7 +549,8 @@ function starKey(v){return v==='morgen'?'_m':'_a'}
 function earned(kid,from){var n=0;for(var k in S.days){if(!own(S.days,k)||k<from)continue;var o=S.days[k]&&S.days[k][kid];if(o&&typeof o==='object'){if(o._m===true)n++;if(o._a===true)n++}}return n}
 function jarScope(kid){return S.jar.mode==='hver'?kid:'faelles'}
 function jarGoal(sc){return S.jar[sc]||null}
-function jarCount(sc,g){return sc==='faelles'?earned(KIDS[0].id,g.s)+earned(KIDS[1].id,g.s):earned(sc,g.s)}
+function jarRaw(sc,s){return sc==='faelles'?earned(KIDS[0].id,s)+earned(KIDS[1].id,s):earned(sc,s)}
+function jarCount(sc,g){return Math.max(0,jarRaw(sc,g.s)+(g.adj||0))}
 
 /* ---------- dish, departure, pickup ---------- */
 function dishKid(d){var b=S.dish,diff=dnum(d)-dnum(parse(b.d));return KIDS[(((kidIdx(b.k)+diff)%2)+2)%2]}
@@ -675,7 +689,7 @@ function evRow(x,extra,dk){
 function bringTxt(e){var p=isKid(e.who)?packFor(e):null;return p?'Husk '+p.s.charAt(0).toLowerCase()+p.s.slice(1):''}
 function dishRow(d,label){
   var a=dishKid(d),b=dishKid(addD(d,1));
-  return '<div class="dish" style="--kc:'+a.c+';--kt:'+a.tc+'"><div class="plate"><span>'+a.name.charAt(0)+'</span></div><div class="dt"><small>'+label+'</small><strong>'+a.name+'</strong><em>I morgen: '+b.name+'</em></div><button class="swap" data-hold="swap" data-hint="bytte opvasken">'+svg('swap')+'Byt</button></div>';
+  return '<div class="dish2" style="--kc:'+a.c+';--kt:'+a.tc+'"><span class="pl">'+a.name.charAt(0)+'</span><span class="dtx">Opvask '+label+': <b>'+a.name+'</b> · i morgen '+b.name+'</span><button class="swap2" data-hold="swap" data-hint="bytte opvasken" aria-label="Byt opvask (hold nede)">'+svg('swap')+'</button></div>';
 }
 function pickRow(p,lbl,k){return '<button class="pick" data-hold="pick" data-arg="'+k+'" data-hint="ændre hvem der henter"><i style="background:'+personColor(p.p)+'"></i>Henter '+lbl+':<b>'+esc(personName(p.p))+'</b>'+(p.h?'kl. '+p.h:'')+'</button>'}
 function rowsHTML(list,dk,max){
@@ -703,7 +717,7 @@ function renderToday(){
       alarm=na.m<=0;
       h+='<div class="dep'+(alarm?' now':'')+'"><div class="dring">'+ringSVG(88,38,10,Math.max(0,Math.min(1,na.m/90)),ringCol(na.m),alarm)+'<b>'+(na.m>0?na.m:'!')+'</b></div><div><strong>'+(na.m>0?na.m+(na.m===1?' minut':' minutter'):'Tid til at køre!')+'</strong><small>'+esc(lbl)+' kl. '+ne.time+(ne.drv?' · '+personName(ne.drv)+' kører':'')+'</small></div></div>';
     }else{
-      h+=dishRow(n,'Opvask i dag');
+      h+=dishRow(n,'i dag');
       if(!info.fri&&S.dep.on&&S.dep.d.indexOf(n.getDay())>-1&&nowMin(n)<tmin(S.dep.t)-90)h+='<div class="line">'+svg('clock')+'Afgang kl.&nbsp;<b>'+S.dep.t+'</b></div>';
     }
     var pk=pickOn(n);if(pk)h+=pickRow(pk,'i dag',k);
@@ -711,7 +725,7 @@ function renderToday(){
     for(i=0;i<ev.length;i++){if(ev[i].e.time&&tmin(ev[i].e.time)+90<now)continue;rest.push(ev[i])}
     if(rest.length)h+=rowsHTML(rest,k,3);else if(!pk&&!ds&&!na)h+='<p class="none">Ingen aftaler i dag</p>';
   }else{
-    h+='<div class="th"><h3>I aften</h3></div>'+dishRow(n,'Opvask i aften');
+    h+='<div class="th"><h3>I aften</h3></div>'+dishRow(n,'i aften');
     var t=addD(n,1),ti=dayInfo(t),tk=key(t);
     h+='<div class="th tm"><h3>I morgen · '+shortDay(t)+'</h3></div>';
     if(ti.fri)h+='<div class="line fri">'+svg('home')+'<b>Fri i morgen</b>'+(ti.name!=='Weekend'?'&nbsp;· '+esc(ti.name):'')+'</div>';
@@ -728,8 +742,8 @@ function renderWeek(){
   var t=new Date(),h='<div class="wh"><h3>De næste 7 dage</h3><button class="add" data-hold="add" data-hint="tilføje en aftale">'+svg('plus')+'Tilføj</button></div><div class="wk">';
   for(var i=0;i<7;i++){
     var d=addD(t,i),k=dishKid(d),ev=eventsOn(d),inf=dayInfo(d);
-    h+='<button class="wc'+(i===0?' now':'')+(inf.fri?' fri':'')+'" data-day="'+key(d)+'" aria-label="'+longDay(d)+'"><span class="wci"><span class="wd">'+(i===0?'I dag':D3[d.getDay()])+'</span><span class="wn">'+d.getDate()+'</span><span class="wf">'+(inf.pause?(inf.p?'Ferie':'Fri'):'')+'</span><span class="wp" style="color:'+k.tc+';box-shadow:inset 0 0 0 2.5px '+k.c+'">'+k.name.charAt(0)+'</span>';
-    for(var j=0;j<ev.length&&j<3;j++){var w=WHO[ev[j].e.who];h+='<span class="wi" style="background:'+w.c+';color:'+w.fg+'">'+svg(evIcon(ev[j].e))+'</span><span class="wt">'+(ev[j].e.time||'&nbsp;')+'</span>'}
+    h+='<button class="wc'+(i===0?' now':'')+(inf.fri?' fri':'')+'" data-day="'+key(d)+'" aria-label="'+longDay(d)+'"><span class="wci"><span class="wd">'+(i===0?'I dag':D3[d.getDay()])+'</span><span class="wn">'+d.getDate()+'</span><span class="wf">'+(inf.pause?(inf.p?'Ferie':'Fri'):'')+'</span>';
+    for(var j=0;j<ev.length&&j<3;j++){var w=WHO[ev[j].e.who];h+='<span class="wi" style="background:'+w.c+';color:'+w.fg+'">'+svg(evIcon(ev[j].e))+'</span><span class="wt">'+(ev[j].e.time||'&nbsp;')+'</span><span class="wl">'+esc(ev[j].e.title||'Aftale')+'</span>'}
     if(ev.length>3)h+='<span class="wx2">+'+(ev.length-3)+'</span>';
     h+='</span></button>';
   }
@@ -938,9 +952,10 @@ function delFerie(id){
   for(var i=0;i<S.ferie.length;i++)if(S.ferie[i].id===id){var old=S.ferie[i],pos=i;S.ferie.splice(i,1);persist();renderAll();openFerie();toast('Ferien er slettet',function(){S.ferie.splice(pos,0,old);persist();renderAll()});return}
 }
 function openJar(){
-  var mode=S.jar.mode,h=head('Stjernekrukke','fj')+'<p class="lead">Der kommer en stjerne i krukken for hver rutine, der bliver klaret. Stjernerne nulstilles ikke. Når krukken er fuld, får I belønningen, og så kan I starte en ny.</p><form id="fj" novalidate>'+segH('jm',[['faelles','Fælles krukke'],['hver','Hver sin']],mode);
-  function goalBlock(sc,label,steps){var g=jarGoal(sc),n=g?g.n:steps[1],c=g?jarCount(sc,g):0,b='<div class="jb"><label class="lb" for="g-'+sc+'">'+label+(g?' · '+Math.min(c,g.n)+' af '+g.n+' nu':'')+'</label><input id="g-'+sc+'" type="text" maxlength="40" placeholder="F.eks. pizza-aften eller biograftur" value="'+esc(g?g.r:'')+'"><div class="chips" style="margin-top:8px">';for(var i=0;i<steps.length;i++)b+='<label><input type="radio" name="n-'+sc+'" value="'+steps[i]+'"'+(steps[i]===n?' checked':'')+'><span>'+steps[i]+' '+svg('star','','width:16px;height:16px;color:var(--gold);margin-left:4px')+'</span></label>';return b+'</div><label class="chk2"><input type="checkbox" id="r-'+sc+'">Start forfra (tøm krukken)</label></div>'}
-  h+='<div id="jf">'+goalBlock('faelles','Hvad arbejder I hen imod?',JAR_STEPS.faelles)+'</div><div id="jh">'+goalBlock(KIDS[0].id,KIDS[0].name+' arbejder hen imod',JAR_STEPS.kid)+goalBlock(KIDS[1].id,KIDS[1].name+' arbejder hen imod',JAR_STEPS.kid)+'</div>';
+  var mode=S.jar.mode,h=head('Stjernekrukke','fj')+'<p class="lead">Der kommer en stjerne i krukken for hver rutine, der bliver klaret. Her kan I også selv lægge stjerner i eller tage nogle op og ændre målet.</p><form id="fj" novalidate>'+segH('jm',[['faelles','Fælles krukke'],['hver','Hver sin']],mode);
+  function stp(id,val,min,max){return '<div class="stp"><button type="button" data-act="st" data-arg="'+id+':-1" aria-label="Færre">−</button><input type="number" pattern="[0-9]*" id="'+id+'" value="'+val+'" min="'+min+'" max="'+max+'"><button type="button" data-act="st" data-arg="'+id+':1" aria-label="Flere">+</button></div>'}
+  function goalBlock(sc,label,def){var g=jarGoal(sc),n=g?g.n:def,c=g?jarCount(sc,g):0;return '<div class="jb"><label class="lb" for="g-'+sc+'">'+label+'</label><input id="g-'+sc+'" type="text" maxlength="40" placeholder="F.eks. biograftur eller pizza-aften" value="'+esc(g?g.r:'')+'"><div class="jrow"><div><label class="lb" for="n-'+sc+'">Stjerner i målet</label>'+stp('n-'+sc,n,1,100)+'</div><div><label class="lb" for="c-'+sc+'">Stjerner i krukken nu</label>'+stp('c-'+sc,c,0,100)+'</div></div><label class="chk2"><input type="checkbox" id="r-'+sc+'">Start forfra (tøm krukken)</label></div>'}
+  h+='<div id="jf">'+goalBlock('faelles','Hvad arbejder I hen imod?',20)+'</div><div id="jh">'+goalBlock(KIDS[0].id,KIDS[0].name+' arbejder hen imod',10)+goalBlock(KIDS[1].id,KIDS[1].name+' arbejder hen imod',10)+'</div>';
   openDlg(h+'<p class="err" id="j-e"></p></form>',true);
   function sync(){var m=picked('jm');$('jf').style.display=m==='faelles'?'':'none';$('jh').style.display=m==='hver'?'':'none'}
   sync();$('fj').addEventListener('change',function(ev){if(ev.target.name==='jm')sync()});
@@ -948,11 +963,12 @@ function openJar(){
     var m=picked('jm')==='hver'?'hver':'faelles',sc=m==='faelles'?['faelles']:[KIDS[0].id,KIDS[1].id],nj={mode:m},t=key(new Date());
     for(var k in S.jar)if(own(S.jar,k)&&k!=='mode')nj[k]=S.jar[k];
     for(var i=0;i<sc.length;i++){
-      var r=clean($('g-'+sc[i]).value,40),n=+picked('n-'+sc[i])||10,old=S.jar[sc[i]];
+      var r=clean($('g-'+sc[i]).value,40),n=Math.max(1,Math.min(100,parseInt($('n-'+sc[i]).value,10)||10)),cnt=Math.max(0,Math.min(999,parseInt($('c-'+sc[i]).value,10)||0)),old=S.jar[sc[i]],reset=$('r-'+sc[i]).checked;
       if(!r){delete nj[sc[i]];continue}
-      nj[sc[i]]={n:n,r:r,s:old&&!$('r-'+sc[i]).checked?old.s:t};
+      var s0=old&&!reset?old.s:t;
+      nj[sc[i]]={n:n,r:r,s:s0,adj:reset?0:cnt-jarRaw(sc[i],s0)};
     }
-    S.jar=nj;persist();closeDlg();renderKids();toast('Stjernekrukken er gemt');
+    var prev=clone(S.jar);S.jar=nj;persist();closeDlg();renderKids();toast('Stjernekrukken er gemt',function(){S.jar=fromRaw({jar:prev}).jar;persist();renderKids()});
   });
 }
 function openPick(){
@@ -1074,6 +1090,7 @@ document.addEventListener('click',function(ev){
     if(!a)return;
     if(a==='pre')pickPreset(b);
     else if(a==='clrtime')$('f-h').value='';
+    else if(a==='st'){var sp=String(arg),ci=sp.lastIndexOf(':'),inp=$(sp.slice(0,ci));if(inp){var mn=+inp.getAttribute('min'),mx=+inp.getAttribute('max'),nv=(parseInt(inp.value,10)||0)+(+sp.slice(ci+1));inp.value=Math.max(mn,Math.min(mx,nv))}}
     else if(a==='del')delEvent(F.id);
     else if(a==='skip')skipOnce(F.id,F.occ);
     else if(a==='m-dep')openDep();
@@ -1131,6 +1148,7 @@ function seedOnce(){
   var msg='',ch=false;
   if(!S.seed.akt1){var n=addWeekly(FASTE);S.seed.akt1=true;ch=true;if(n)msg=addedMsg(n)}
   if(!S.seed.ferie1){var has=false;for(var i=0;i<S.ferie.length;i++)if(S.ferie[i].f<='2026-12-24'&&S.ferie[i].to>='2026-12-24')has=true;if(!has&&key(new Date())<='2027-01-03')S.ferie.push({id:newId('f'),t:'Juleferie',f:'2026-12-19',to:'2027-01-03'});S.seed.ferie1=true;ch=true}
+  if(!S.seed.fix1){var rm=0;for(var id in S.events){if(!own(S.events,id))continue;var e=norm(S.events[id]);if(e&&e.who===KIDS[1].id&&evIcon(e)==='ball'){delete S.events[id];rm++}}S.seed.fix1=true;ch=true;if(rm)msg='Fodbold for Elías er fjernet'}
   if(ch)persist();
   if(msg)toast(msg);
 }
